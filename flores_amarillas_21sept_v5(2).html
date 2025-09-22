@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flores amarillas — 21 de septiembre (v5)</title>
+  <meta name="description" content="Una sorpresa romántica con flores amarillas ✨" />
+  <style>
+    :root {
+      --primary: #ffd400;
+      --primary-2: #f7b900;
+      --rose: #ff6ea8;
+      --bg1: #fff7ee;
+      --bg2: #ffe9bd;
+      --card: #ffffffd6;
+      --text: #2b2620;
+      --muted: #5c5348;
+      --accent: #6aa8ff;
+      --gold: #ffdf7e;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 800px at 80% -10%, #ffffff 20%, transparent 60%),
+        radial-gradient(900px 600px at 10% 110%, #ffffff 10%, transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow-x: hidden;
+    }
+
+    /* Romantic soft shapes */
+    .bokeh::before,
+    .bokeh::after {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(140px 140px at 18% 28%, rgba(255, 240, 200, .7), transparent 60%),
+        radial-gradient(200px 200px at 80% 18%, rgba(255, 219, 160, .55), transparent 60%),
+        radial-gradient(160px 160px at 72% 82%, rgba(255, 255, 255, .6), transparent 60%),
+        radial-gradient(140px 140px at 26% 82%, rgba(255, 240, 200, .6), transparent 60%);
+      filter: blur(2px);
+    }
+    .bokeh::after {
+      background:
+        radial-gradient(240px 240px at 15% 20%, rgba(255, 255, 255, .5), transparent 60%),
+        radial-gradient(200px 200px at 85% 75%, rgba(255, 238, 170, .6), transparent 60%);
+      mix-blend-mode: soft-light;
+    }
+
+    /* Golden sparkles */
+    .sparkles { position: fixed; inset: 0; pointer-events: none; }
+    .sparkles span {
+      position: absolute; width: 3px; height: 3px; border-radius: 999px;
+      background: var(--gold); opacity: .8; box-shadow: 0 0 10px var(--gold);
+      transform: translateY(-10vh); animation: twinkle linear infinite;
+    }
+    @keyframes twinkle {
+      0%   { transform: translateY(-10vh); opacity: 0; }
+      10%  { opacity: .9; }
+      100% { transform: translateY(110vh); opacity: 0; }
+    }
+
+    header { display: flex; align-items: center; justify-content: center; padding: clamp(18px, 3.8vw, 40px); }
+    .badge {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: .5rem .8rem; border: 1px solid #00000010;
+      border-radius: 999px; font-size: .85rem; color: var(--muted);
+      background: #ffffffbb;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 8px 24px #00000012;
+    }
+    .badge .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--primary); box-shadow: 0 0 10px var(--primary); }
+
+    .container { margin: 0 auto; max-width: 980px; padding: 0 clamp(16px, 3vw, 32px) 64px; text-align: center; }
+
+    /* Enhanced Title */
+    .title-wrap { margin: 4px auto 10px; }
+    .kicker {
+      display: inline-block; font-weight: 700; letter-spacing: .08em; font-size: .8rem; color: #8a7a60;
+      text-transform: uppercase; background: #fff4c9; border: 1px solid #ecd99a; padding: .28rem .6rem; border-radius: 999px;
+      box-shadow: 0 8px 20px #0000000e;
+    }
+    .title {
+      position: relative;
+      margin: 10px auto 4px;
+      font-family: "Georgia", "Times New Roman", serif;
+      font-weight: 800;
+      font-size: clamp(2.2rem, 5.4vw, 3.8rem);
+      line-height: 1.08;
+      letter-spacing: .2px;
+      background: linear-gradient(90deg, #8a6a00 0%, #ffb300 35%, #ffef91 60%, #ffb300 85%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 10px #ffd40046);
+      animation: shimmer 4.5s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .title::after {
+      content: "";
+      position: absolute; left: 50%; transform: translateX(-50%);
+      bottom: -10px; width: min(380px, 60vw); height: 12px;
+      background: radial-gradient(closest-side, #ffec9e, transparent);
+      filter: blur(6px); opacity: .9;
+    }
+    .subtitle {
+      margin-top: 16px; color: #6a5a45; font-size: 1rem;
+    }
+    .heartline { margin-top: 6px; font-size: 1.1rem; color: #bf5a94; }
+
+    p.lead { font-size: clamp(1rem, 2.2vw, 1.14rem); color: #5a5046; margin: 10px auto 18px; max-width: 60ch; }
+    .quote {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-style: italic; color: #6a5a45;
+      background: #fff7c7aa; border: 1px solid #00000010; border-radius: 16px;
+      padding: 12px 16px; display: inline-block;
+      box-shadow: 0 10px 30px #00000010;
+    }
+
+    .card {
+      position: relative; margin: 28px auto; background: var(--card);
+      border: 1px solid #00000010; border-radius: 24px; padding: clamp(14px, 3vw, 24px);
+      box-shadow: 0 24px 60px #0000001a, inset 0 0 0 1px #ffffffaa; backdrop-filter: blur(4px);
+    }
+    .bouquet-wrap { display: grid; grid-template-columns: 1fr; justify-items: center; align-items: center; gap: 10px; }
+    .bouquet { width: min(560px, 95%); aspect-ratio: 1.6/1; filter: drop-shadow(0 12px 30px #00000020); }
+
+    /* Bloom animations on inner group */
+    .bloom { transform-box: fill-box; transform-origin: center; animation: bloom 1.6s cubic-bezier(.2, .9, .25, 1.2) forwards; will-change: transform, filter; }
+    .bloom.b2 { animation-delay: .2s; } .bloom.b3 { animation-delay: .4s; }
+    @keyframes bloom { 0% { transform: scale(.5) rotate(-3deg); filter: saturate(.7) brightness(.95); } 60% { transform: scale(1.05) rotate(.5deg); } 100% { transform: scale(1) rotate(0deg); filter: none; } }
+    .center { animation: pulse 1.8s ease-in-out infinite; transform-origin: center; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+
+    /* Hearts floating */
+    .hearts { position: fixed; inset: 0; pointer-events: none; }
+    .hearts span { position: absolute; font-size: 14px; opacity: .85; animation: rise linear forwards; transform: translateY(10vh); }
+    @keyframes rise { to { transform: translateY(-110vh); opacity: 0; } }
+
+    /* Confetti */
+    .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+    .confetti span {
+      position: absolute; width: 8px; height: 12px; background: var(--primary); opacity: .9;
+      transform: translateY(-100vh) rotate(0deg); animation: fall linear forwards; border-radius: 2px;
+    }
+    @keyframes fall { to { transform: translateY(110vh) rotate(600deg); } }
+
+    /* Controls */
+    .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; }
+    .btn {
+      appearance: none; border: 1px solid #00000020; background: #ffffff; color: var(--text);
+      padding: .7rem 1rem; border-radius: 12px; cursor: pointer; font-weight: 700;
+      transition: transform .15s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+      box-shadow: 0 6px 16px #00000012;
+    }
+    .btn:hover { transform: translateY(-2px); background: #fff9d2; border-color: #00000030; box-shadow: 0 10px 24px #00000018; }
+    .chip { padding: .6rem .9rem; border-radius: 999px; background: #fff7b6; border: 1px solid #00000010; color: #5a4f00; }
+    .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    footer { color: #6b5f46; font-size: .95rem; }
+    .credits a { color: var(--accent); text-underline-offset: 3px; }
+  </style>
+</head>
+<body class="bokeh">
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <header>
+    <span class="badge"><span class="dot" aria-hidden="true"></span> 21 de septiembre • Día de las flores amarillas</span>
+  </header>
+
+  <div class="container">
+    <div class="title-wrap">
+      <span class="kicker">Flores amarillas</span>
+      <h1 class="title">Para <span id="nombre" aria-label="Nombre">Amor</span></h1>
+      <div class="heartline">— 💛 ✨ 🌼 —</div>
+      <div class="subtitle">Una sorpresa hecha con cariño</div>
+    </div>
+
+    <p class="lead">Que estas flores amarillas te recuerden que eres <strong>mi rayo de sol, mi alegría en los días nublados y la esperanza que florece en mi vida.</strong>  Esto es para ti mi Nadia.</p>
+    <p class="quote">“Eres mi pedacito de sol en todos los septiembres.”</p>
+
+    <section class="card">
+      <div class="bouquet-wrap">
+        <!-- SVG with stems aligned to flower centers -->
+        <svg class="bouquet" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ramo de flores amarillas">
+          <defs>
+            <radialGradient id="yg" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#fff2a1"/>
+              <stop offset="60%" stop-color="#ffd400"/>
+              <stop offset="100%" stop-color="#f7b900"/>
+            </radialGradient>
+            <linearGradient id="leaf" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="#2bcd83"/>
+              <stop offset="100%" stop-color="#1aae6f"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- stems -->
+          <g stroke="#25a66a" stroke-width="6" fill="none" opacity="0.95" filter="url(#glow)">
+            <path d="M400 480 C 360 380, 300 240, 280 130" />
+            <path d="M400 480 C 420 360, 470 220, 460 120" />
+            <path d="M400 480 C 380 360, 360 260, 380 200" />
+          </g>
+
+          <!-- leaves -->
+          <g fill="url(#leaf)" opacity="0.95">
+            <ellipse cx="315" cy="245" rx="20" ry="44" transform="rotate(-25 315 245)"/>
+            <ellipse cx="435" cy="255" rx="20" ry="44" transform="rotate(20 435 255)"/>
+            <ellipse cx="355" cy="320" rx="16" ry="38" transform="rotate(-8 355 320)"/>
+            <ellipse cx="455" cy="330" rx="16" ry="38" transform="rotate(14 455 330)"/>
+          </g>
+
+          <!-- flowers -->
+          <g transform="translate(240,120)">
+            <g class="flower" transform="translate(40,10)">
+              <g class="bloom b1">
+                <circle cx="0" cy="0" r="54" fill="url(#yg)"/>
+                <g fill="#ffd400">
+                  <circle r="18" cx="0" cy="-60"/>
+                  <circle r="18" cx="52" cy="-30"/>
+                  <circle r="18" cx="52" cy="30"/>
+                  <circle r="18" cx="0" cy="60"/>
+                  <circle r="18" cx="-52" cy="30"/>
+                  <circle r="18" cx="-52" cy="-30"/>
+                </g>
+                <circle class="center" cx="0" cy="0" r="16" fill="#8a5a00"/>
+              </g>
+            </g>
+
+            <g class="flower" transform="translate(220,0) scale(0.9)">
+              <g class="bloom b2">
+                <circle cx="0" cy="0" r="52" fill="url(#yg)"/>
+                <g fill="#ffd400">
+                  <circle r="17" cx="0" cy="-58"/>
+                  <circle r="17" cx="50" cy="-28"/>
+                  <circle r="17" cx="50" cy="28"/>
+                  <circle r="17" cx="0" cy="58"/>
+                  <circle r="17" cx="-50" cy="28"/>
+                  <circle r="17" cx="-50" cy="-28"/>
+                </g>
+                <circle class="center" cx="0" cy="0" r="15" fill="#8a5a00"/>
+              </g>
+            </g>
+
+            <g class="flower" transform="translate(140,80) scale(0.8)">
+              <g class="bloom b3">
+                <circle cx="0" cy="0" r="48" fill="url(#yg)"/>
+                <g fill="#ffd400">
+                  <circle r="16" cx="0" cy="-54"/>
+                  <circle r="16" cx="46" cy="-26"/>
+                  <circle r="16" cx="46" cy="26"/>
+                  <circle r="16" cx="0" cy="54"/>
+                  <circle r="16" cx="-46" cy="26"/>
+                  <circle r="16" cx="-46" cy="-26"/>
+                </g>
+                <circle class="center" cx="0" cy="0" r="14" fill="#8a5a00"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- ribbon + base shadow -->
+          <g>
+            <path d="M345 420 Q400 390 455 420 Q430 448 400 450 Q370 448 345 420Z" fill="#ff6ea8" opacity=".9"/>
+            <ellipse cx="400" cy="450" rx="58" ry="18" fill="#00000022"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="btn-confetti" aria-label="Lluvia de flores">🌼 Lluvia de flores</button>
+        <span class="chip">Hecho con 💛 para ti</span>
+        <label class="btn" for="audio-toggle">🎵 <span id="audio-label">Activar música</span></label>
+        <input id="audio-toggle" class="sr" type="checkbox" />
+      </div>
+    </section>
+
+    <footer class="credits">
+      <p> Te ama tu Dear(Hands)<code></code>  <a href="#" id="copy"></a></p>
+    </footer>
+  </div>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <audio id="song" preload="auto">
+    <source src="ssvid.net--𝙆𝙚𝙫𝙞𝙣-𝙆𝙖𝙖𝙧𝙡-𝙩𝙚-𝙦𝙪𝙞𝙚𝙧𝙤-𝙩𝙖𝙣𝙩𝙤-𝙇𝙚𝙩𝙧𝙖.mp3" type="audio/wav">
+    Tu navegador no soporta audio HTML5.
+  </audio>
+
+  <script>
+    // Personaliza el nombre desde ?nombre=
+    const params = new URLSearchParams(location.search);
+    const nombre = (params.get('nombre') || ' mi Nadia').trim();
+    document.getElementById('nombre').textContent = nombre;
+
+    // Golden sparkles
+    (function spark(){
+      const c = document.getElementById('sparkles');
+      for (let i=0;i<40;i++){
+        const s = document.createElement('span');
+        s.style.left = (Math.random()*100) + 'vw';
+        s.style.top = (-10 - Math.random()*30) + 'vh';
+        s.style.animationDuration = (5 + Math.random()*6) + 's';
+        s.style.animationDelay = (Math.random()*4) + 's';
+        c.appendChild(s);
+        setTimeout(()=>s.remove(), 12000);
+      }
+      // repeat gently
+      setInterval(()=>{
+        const s = document.createElement('span');
+        s.style.left = (Math.random()*100) + 'vw';
+        s.style.top = (-10 - Math.random()*10) + 'vh';
+        s.style.animationDuration = (6 + Math.random()*6) + 's';
+        c.appendChild(s);
+        setTimeout(()=>s.remove(), 14000);
+      }, 700);
+    })();
+
+    // Hearts floating
+    (function hearts(){
+      const h = document.getElementById('hearts');
+      const symbols = ['❤','💛','💖','💫'];
+      setInterval(()=>{
+        const span = document.createElement('span');
+        span.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+        span.style.left = (10 + Math.random()*80) + 'vw';
+        span.style.bottom = '-5vh';
+        span.style.animationDuration = (6 + Math.random()*6) + 's';
+        span.style.opacity = 0.8;
+        h.appendChild(span);
+        setTimeout(()=>span.remove(), 13000);
+      }, 900);
+    })();
+
+    // Confetti
+    const confetti = document.getElementById('confetti');
+    function launchConfetti() {
+      const N = 110;
+      for (let i = 0; i < N; i++) {
+        const s = document.createElement('span');
+        const left = Math.random() * 100;
+        const dur = 3 + Math.random() * 3;
+        const delay = Math.random() * 1.5;
+        s.style.left = left + 'vw';
+        s.style.animationDuration = dur + 's';
+        s.style.animationDelay = delay + 's';
+        const tint = Math.random();
+        if (tint < 0.25) s.style.background = '#ffd400';
+        else if (tint < 0.5) s.style.background = '#ffec7a';
+        else if (tint < 0.75) s.style.background = '#ffe8a3';
+        else s.style.background = '#fff1c9';
+        confetti.appendChild(s);
+        setTimeout(() => s.remove(), (dur + delay) * 1000 + 120);
+      }
+    }
+    document.getElementById('btn-confetti').addEventListener('click', launchConfetti);
+    // gentle auto fire
+    setTimeout(launchConfetti, 750);
+
+    // Audio toggle (fixed missing brace)
+    const audioToggle = document.getElementById('audio-toggle');
+    const song = document.getElementById('song');
+    const audioLabel = document.getElementById('audio-label');
+    audioToggle.addEventListener('change', () => {
+      if (audioToggle.checked) {
+        song.loop = true;
+        song.play().then(() => {
+          audioLabel.textContent = 'Pausar música';
+        }).catch(() => {
+          audioLabel.textContent = 'Activa sonido';
+        });
+      } else {
+        song.pause();
+        audioLabel.textContent = 'Activar música';
+      }
+    });
+
+    // Copy URL
+    const copy = document.getElementById('copy');
+    copy.addEventListener('click', (e) => {
+      e.preventDefault();
+      navigator.clipboard.writeText(location.href).then(() => {
+        copy.textContent = '¡Copiado!';
+        setTimeout(() => copy.textContent = 'Copiar URL', 1500);
+      });
+    });
+  </script>
+</body>
+</html>
